@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto Bastian — Plan Maestro Operativo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terracota:#C5602F;
+    --terracota-osc:#8E3F1C;
+    --terracota-cl:#E8A47E;
+    --crema:#F8EFE0;
+    --crema-cl:#FDF7EC;
+    --oliva:#5C6B3C;
+    --oliva-osc:#3D4827;
+    --oliva-suave:#8FA363;
+    --tinta:#2A1F15;
+    --tinta-suave:#5C4B3A;
+    --mostaza:#D4A028;
+    --tomate:#A33825;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Lora',serif;background:var(--crema);color:var(--tinta);line-height:1.7;overflow-x:hidden;min-height:100vh}
+  body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle at 20% 30%,rgba(197,96,47,.05) 0%,transparent 50%),radial-gradient(circle at 80% 70%,rgba(92,107,60,.05) 0%,transparent 50%);pointer-events:none;z-index:0}
+
+  .portada{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 32px;position:relative;z-index:1}
+  .marco-titulo{text-align:center;margin-bottom:60px;position:relative}
+  .ornamento-superior{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:20px}
+  .ornamento-superior svg{width:50px;height:auto;color:var(--terracota)}
+  .ornamento-superior .linea{width:80px;height:1px;background:var(--terracota);position:relative}
+  .ornamento-superior .linea::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:var(--terracota);transform:translate(-50%,-50%)}
+  .titulo-principal{font-family:'DM Serif Display',serif;font-size:clamp(48px,8vw,88px);color:var(--terracota-osc);line-height:.95;letter-spacing:-.01em;margin-bottom:8px}
+  .titulo-principal .scriptum{font-family:'Caveat',cursive;font-weight:700;color:var(--oliva);font-size:.55em;display:block;margin-bottom:-8px;letter-spacing:.02em}
+  .titulo-principal em{font-style:italic;color:var(--mostaza)}
+  .subtitulo-principal{font-family:'Lora',serif;font-style:italic;color:var(--tinta-suave);font-size:clamp(16px,2vw,19px);max-width:620px;margin:18px auto 0}
+
+  .grid-modulos{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;max-width:1180px;width:100%;margin:0 auto}
+  .modulo{position:relative;background:var(--crema-cl);border:1px solid rgba(197,96,47,.2);border-radius:8px;padding:36px 32px;cursor:pointer;transition:all .35s cubic-bezier(.4,0,.2,1);overflow:hidden;text-align:left;min-height:240px;display:flex;flex-direction:column;justify-content:space-between}
+  .modulo::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--terracota);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+  .modulo:hover::before{transform:scaleX(1)}
+  .modulo:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(197,96,47,.18);border-color:var(--terracota)}
+  .modulo.m-1{grid-column:span 7}
+  .modulo.m-2{grid-column:span 5}
+  .modulo.m-3{grid-column:span 4}
+  .modulo.m-4{grid-column:span 4}
+  .modulo.m-5{grid-column:span 4}
+  .modulo .ilustracion{width:64px;height:64px;color:var(--terracota);margin-bottom:20px;transition:transform .4s ease}
+  .modulo:hover .ilustracion{transform:scale(1.08) rotate(-3deg)}
+  .modulo .numero{position:absolute;top:24px;right:28px;font-family:'DM Serif Display',serif;font-style:italic;font-size:36px;color:var(--oliva-suave);opacity:.55;line-height:1}
+  .modulo h3{font-family:'DM Serif Display',serif;font-size:28px;color:var(--terracota-osc);margin-bottom:8px;line-height:1.15}
+  .modulo .etiqueta{font-family:'Lora',serif;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--oliva);margin-bottom:14px;display:inline-block}
+  .modulo p{font-size:15px;color:var(--tinta-suave);line-height:1.6;max-width:92%}
+  .modulo .accion{margin-top:18px;display:inline-flex;align-items:center;gap:8px;color:var(--terracota);font-weight:500;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+  .modulo .accion svg{width:16px;height:16px;transition:transform .3s ease}
+  .modulo:hover .accion svg{transform:translateX(6px)}
+  .modulo.destacado{background:linear-gradient(135deg,#F8EFE0 0%,#F2DFC0 100%);border:2px solid var(--terracota)}
+  .modulo.destacado::before{background:linear-gradient(90deg,var(--terracota) 0%,var(--mostaza) 100%);transform:scaleX(1);height:5px}
+  .modulo.destacado .sello{position:absolute;top:20px;right:24px;background:var(--terracota);color:var(--crema);font-family:'Lora',serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:5px 12px;border-radius:3px}
+
+  .vista-modulo{position:fixed;inset:0;background:var(--crema);z-index:100;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .4s ease}
+  .vista-modulo.activa{opacity:1;pointer-events:all}
+  .vista-modulo::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle at 20% 30%,rgba(197,96,47,.05) 0%,transparent 50%),radial-gradient(circle at 80% 70%,rgba(92,107,60,.05) 0%,transparent 50%);pointer-events:none;z-index:0}
+  .vista-cabecera{position:sticky;top:0;background:rgba(248,239,224,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(197,96,47,.15);padding:18px 32px;display:flex;align-items:center;justify-content:space-between;z-index:10}
+  .btn-volver{display:inline-flex;align-items:center;gap:10px;background:transparent;border:1.5px solid var(--terracota);color:var(--terracota);font-family:'Lora',serif;font-size:14px;font-weight:500;padding:10px 18px;border-radius:3px;cursor:pointer;transition:all .25s ease;letter-spacing:.02em}
+  .btn-volver:hover{background:var(--terracota);color:var(--crema)}
+  .btn-volver svg{width:18px;height:18px}
+  .breadcrumb{font-family:'Lora',serif;color:var(--oliva-osc);font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+  .vista-contenido{max-width:880px;margin:0 auto;padding:60px 32px 100px;position:relative;z-index:1}
+  .vista-hero{text-align:center;margin-bottom:60px;padding-bottom:48px;border-bottom:2px dashed rgba(197,96,47,.3)}
+  .vista-hero .ilustracion-grande{width:110px;height:110px;margin:0 auto 24px;color:var(--terracota)}
+  .vista-hero h1{font-family:'DM Serif Display',serif;font-size:clamp(38px,5.5vw,58px);color:var(--terracota-osc);line-height:1.05;margin-bottom:10px}
+  .vista-hero h1 em{font-style:italic;color:var(--mostaza)}
+  .vista-hero .seccion-tag{font-family:'Lora',serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--oliva);font-weight:600;display:inline-block;margin-bottom:14px}
+  .vista-hero .descripcion{font-family:'Lora',serif;font-style:italic;color:var(--tinta-suave);font-size:18px;max-width:620px;margin:18px auto 0;line-height:1.65}
+
+  .directriz{display:flex;gap:24px;padding:28px 0;border-bottom:1px solid rgba(197,96,47,.15)}
+  .directriz:last-child{border-bottom:none}
+  .directriz .numero-grande{flex-shrink:0;width:48px;height:48px;background:var(--terracota);color:var(--crema);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:22px}
+  .vista-mama .directriz .numero-grande{background:var(--mostaza);color:var(--tinta)}
+  .directriz .cuerpo h4{font-family:'DM Serif Display',serif;font-size:22px;color:var(--terracota-osc);margin-bottom:8px;line-height:1.25}
+  .directriz .cuerpo p{font-size:16px;color:var(--tinta-suave);line-height:1.7}
+  .directriz .cuerpo p strong{color:var(--oliva-osc);font-weight:600}
+
+  .timeline{margin-top:20px}
+  .momento{display:flex;gap:28px;padding:24px 0;position:relative}
+  .momento::before{content:'';position:absolute;left:130px;top:60px;bottom:-24px;width:2px;background:repeating-linear-gradient(to bottom,var(--terracota-cl) 0 6px,transparent 6px 12px)}
+  .momento:last-child::before{display:none}
+  .momento .hora{flex-shrink:0;width:120px;text-align:right;font-family:'Lora',serif;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--terracota);line-height:1.4;padding-top:14px}
+  .momento .marca{flex-shrink:0;width:18px;height:18px;background:var(--crema);border:3px solid var(--terracota);border-radius:50%;margin-top:14px;position:relative;z-index:1}
+  .momento .descripcion-momento h4{font-family:'DM Serif Display',serif;font-size:21px;color:var(--terracota-osc);margin-bottom:6px}
+  .momento .descripcion-momento p{color:var(--tinta-suave);font-size:15.5px;line-height:1.65}
+
+  .pilares-vista{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+  .pilar-card{background:var(--crema-cl);border:1px solid rgba(197,96,47,.2);border-radius:6px;padding:32px 24px;text-align:center}
+  .pilar-card .ilustracion-pilar{width:54px;height:54px;color:var(--oliva);margin:0 auto 16px}
+  .pilar-card h4{font-family:'DM Serif Display',serif;font-size:21px;color:var(--terracota-osc);margin-bottom:10px}
+  .pilar-card p{font-size:14.5px;color:var(--tinta-suave);line-height:1.6}
+
+  .nota-tecnica{background:linear-gradient(135deg,var(--crema-cl) 0%,#F2E0C5 100%);border-left:4px solid var(--mostaza);padding:28px 32px;margin:48px 0 0;border-radius:3px;position:relative}
+  .nota-tecnica .etiqueta-nota{font-family:'Lora',serif;font-size:11px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--mostaza);display:block;margin-bottom:8px}
+  .nota-tecnica p{font-family:'Lora',serif;font-style:italic;font-size:16.5px;color:var(--tinta);line-height:1.65}
+  .nota-tecnica p strong{font-style:normal;color:var(--oliva-osc);font-weight:600}
+
+  h2.subtitulo-vista{font-family:'DM Serif Display',serif;font-size:28px;color:var(--terracota-osc);margin-bottom:6px;text-align:center}
+  .subtitulo-vista-desc{text-align:center;color:var(--tinta-suave);margin-bottom:8px;font-style:italic;font-size:15.5px}
+
+  @media (max-width:900px){
+    .grid-modulos{grid-template-columns:1fr;gap:18px}
+    .modulo.m-1,.modulo.m-2,.modulo.m-3,.modulo.m-4,.modulo.m-5{grid-column:span 1}
+    .modulo{min-height:auto;padding:28px 24px}
+    .portada{padding:40px 22px}
+    .vista-contenido{padding:40px 22px 60px}
+    .pilares-vista{grid-template-columns:1fr;gap:16px}
+    .vista-cabecera{padding:14px 22px}
+    .momento .hora{width:80px;font-size:11px}
+    .momento::before{left:88px}
+    .directriz{gap:18px;padding:22px 0}
+    .directriz .numero-grande{width:42px;height:42px;font-size:20px}
+    .btn-volver{padding:8px 14px;font-size:13px}
+    .breadcrumb{font-size:11px}
+  }
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .portada > *{animation:fadeUp .7s ease both}
+  .portada > *:nth-child(2){animation-delay:.15s}
+  .modulo{animation:fadeUp .6s ease both}
+  .modulo.m-1{animation-delay:.2s}
+  .modulo.m-2{animation-delay:.3s}
+  .modulo.m-3{animation-delay:.4s}
+  .modulo.m-4{animation-delay:.5s}
+  .modulo.m-5{animation-delay:.6s}
+</style>
+</head>
+<body>
+
+<main class="portada" id="portada">
+  <div class="marco-titulo">
+    <div class="ornamento-superior">
+      <div class="linea"></div>
+      <svg viewBox="0 0 60 30" fill="none"><path d="M5 15 Q15 5, 25 15 T45 15 Q50 10, 55 15" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="30" cy="15" r="3" fill="currentColor"/></svg>
+      <div class="linea"></div>
+    </div>
+    <h1 class="titulo-principal"><span class="scriptum">Plan Maestro Operativo</span>Proyecto <em>Bastian</em></h1>
+    <p class="subtitulo-principal">Documento de referencia interna. Arquitectura híbrida, estrategia comercial y sistematización del proyecto familiar.</p>
+  </div>
+
+  <div class="grid-modulos">
+
+    <div class="modulo m-1" onclick="abrir('vision')">
+      <div class="numero">I</div>
+      <svg class="ilustracion" viewBox="0 0 80 80" fill="none">
+        <path d="M40 70 L40 25" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="28" cy="35" rx="9" ry="4" fill="currentColor" transform="rotate(-30 28 35)" opacity=".85"/>
+        <ellipse cx="52" cy="32" rx="9" ry="4" fill="currentColor" transform="rotate(30 52 32)" opacity=".85"/>
+        <ellipse cx="25" cy="48" rx="9" ry="4" fill="currentColor" transform="rotate(-25 25 48)" opacity=".7"/>
+        <ellipse cx="55" cy="45" rx="9" ry="4" fill="currentColor" transform="rotate(25 55 45)" opacity=".7"/>
+        <ellipse cx="30" cy="60" rx="8" ry="3.5" fill="currentColor" transform="rotate(-20 30 60)" opacity=".55"/>
+        <ellipse cx="50" cy="58" rx="8" ry="3.5" fill="currentColor" transform="rotate(20 50 58)" opacity=".55"/>
+        <circle cx="40" cy="20" r="6" fill="currentColor"/>
+      </svg>
+      <div>
+        <span class="etiqueta">Módulo I · Estrategia</span>
+        <h3>Frente Estratégico y Financiero</h3>
+        <p>Modelo multimarca, segmentación de canales y mecanismo de costeo dinámico frente a la inflación.</p>
+        <div class="accion">Revisar módulo <svg viewBox="0 0 16 16" fill="none"><path d="M2 8 L13 8 M9 4 L13 8 L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+
+    <div class="modulo m-2 destacado" onclick="abrir('mama')">
+      <span class="sello">Dirección</span>
+      <svg class="ilustracion" viewBox="0 0 80 80" fill="none">
+        <ellipse cx="40" cy="50" rx="26" ry="6" fill="currentColor" opacity=".3"/>
+        <path d="M16 30 L20 56 Q20 60, 24 60 L56 60 Q60 60, 60 56 L64 30 Z" fill="currentColor" opacity=".85"/>
+        <ellipse cx="40" cy="30" rx="24" ry="5" fill="currentColor"/>
+        <path d="M30 22 Q28 16, 32 12 Q36 16, 30 22" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".7"/>
+        <path d="M40 18 Q38 12, 42 8 Q46 12, 40 18" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".7"/>
+        <path d="M50 22 Q48 16, 52 12 Q56 16, 50 22" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".7"/>
+      </svg>
+      <div>
+        <span class="etiqueta">Dirección Operativa</span>
+        <h3>María Elena — Supervisión</h3>
+        <p>Rol directivo: control del menú, validación de insumos y supervisión del cumplimiento del sistema productivo.</p>
+        <div class="accion">Revisar funciones <svg viewBox="0 0 16 16" fill="none"><path d="M2 8 L13 8 M9 4 L13 8 L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+
+    <div class="modulo m-3" onclick="abrir('bastian')">
+      <div class="numero">II</div>
+      <svg class="ilustracion" viewBox="0 0 80 80" fill="none">
+        <path d="M22 50 L22 38 Q15 38, 15 30 Q15 22, 25 22 Q26 14, 35 14 Q40 8, 45 14 Q54 14, 55 22 Q65 22, 65 30 Q65 38, 58 38 L58 50 Z" fill="currentColor" opacity=".85"/>
+        <rect x="22" y="50" width="36" height="14" fill="currentColor"/>
+        <line x1="30" y1="56" x2="30" y2="62" stroke="var(--crema-cl)" stroke-width="1.5"/>
+        <line x1="40" y1="56" x2="40" y2="62" stroke="var(--crema-cl)" stroke-width="1.5"/>
+        <line x1="50" y1="56" x2="50" y2="62" stroke="var(--crema-cl)" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <span class="etiqueta">Módulo II · Producción</span>
+        <h3>Operaciones y Producción</h3>
+        <p>Estandarización por SOPs, recetario milimétrico y tablero móvil como flujo de trabajo.</p>
+        <div class="accion">Revisar módulo <svg viewBox="0 0 16 16" fill="none"><path d="M2 8 L13 8 M9 4 L13 8 L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+
+    <div class="modulo m-4" onclick="abrir('sistema')">
+      <div class="numero">III</div>
+      <svg class="ilustracion" viewBox="0 0 80 80" fill="none">
+        <circle cx="30" cy="35" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="30" cy="35" r="5" fill="currentColor"/>
+        <path d="M30 18 L30 14 M30 56 L30 52 M13 35 L17 35 M43 35 L47 35 M19 24 L21 26 M39 24 L37 26 M19 46 L21 44 M39 46 L37 44" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="56" cy="55" r="10" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".7"/>
+        <circle cx="56" cy="55" r="3" fill="currentColor" opacity=".7"/>
+        <path d="M56 43 L56 41 M56 67 L56 69 M44 55 L46 55 M66 55 L68 55" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      </svg>
+      <div>
+        <span class="etiqueta">Módulo III · Tecnología</span>
+        <h3>Ecosistema Tecnológico</h3>
+        <p>Captación digital, automatización de atención y backend financiero sobre hojas de cálculo avanzadas.</p>
+        <div class="accion">Revisar módulo <svg viewBox="0 0 16 16" fill="none"><path d="M2 8 L13 8 M9 4 L13 8 L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+
+    <div class="modulo m-5" onclick="abrir('dia')">
+      <div class="numero">IV</div>
+      <svg class="ilustracion" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="26" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="40" cy="40" r="3" fill="currentColor"/>
+        <line x1="40" y1="40" x2="40" y2="22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="40" y1="40" x2="54" y2="40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="40" cy="16" r="2" fill="currentColor"/>
+        <circle cx="64" cy="40" r="2" fill="currentColor"/>
+        <circle cx="40" cy="64" r="2" fill="currentColor"/>
+        <circle cx="16" cy="40" r="2" fill="currentColor"/>
+      </svg>
+      <div>
+        <span class="etiqueta">Módulo IV · Logística</span>
+        <h3>Ciclo Operativo Diario</h3>
+        <p>Flujo de jornada estándar, sincronización de despachos y control de última milla.</p>
+        <div class="accion">Revisar módulo <svg viewBox="0 0 16 16" fill="none"><path d="M2 8 L13 8 M9 4 L13 8 L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+
+<!-- ====== MÓDULO I ====== -->
+<section class="vista-modulo" id="vista-vision">
+  <div class="vista-cabecera">
+    <button class="btn-volver" onclick="cerrar()"><svg viewBox="0 0 18 18" fill="none"><path d="M11 4 L5 9 L11 14 M5 9 L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver</button>
+    <span class="breadcrumb">Módulo I</span>
+  </div>
+  <div class="vista-contenido">
+    <div class="vista-hero">
+      <svg class="ilustracion-grande" viewBox="0 0 120 120" fill="none">
+        <path d="M60 100 L60 30" stroke="var(--terracota)" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="40" cy="42" rx="14" ry="6" fill="var(--oliva)" transform="rotate(-30 40 42)"/>
+        <ellipse cx="80" cy="38" rx="14" ry="6" fill="var(--oliva)" transform="rotate(30 80 38)"/>
+        <ellipse cx="36" cy="62" rx="14" ry="6" fill="var(--oliva-suave)" transform="rotate(-25 36 62)"/>
+        <ellipse cx="84" cy="58" rx="14" ry="6" fill="var(--oliva-suave)" transform="rotate(25 84 58)"/>
+        <ellipse cx="42" cy="82" rx="12" ry="5" fill="var(--oliva)" transform="rotate(-20 42 82)" opacity=".7"/>
+        <ellipse cx="78" cy="78" rx="12" ry="5" fill="var(--oliva)" transform="rotate(20 78 78)" opacity=".7"/>
+        <circle cx="60" cy="22" r="8" fill="var(--terracota)"/>
+      </svg>
+      <span class="seccion-tag">Módulo I</span>
+      <h1>Frente Estratégico <em>y Financiero</em></h1>
+      <p class="descripcion">El proyecto opera bajo un modelo dual de canales y un esquema de costeo dinámico orientado a sostener márgenes en un contexto inflacionario.</p>
+    </div>
+
+    <h2 class="subtitulo-vista">Modelo Multimarca</h2>
+    <p class="subtitulo-vista-desc">Dos canales de venta complementarios para estabilizar el flujo de caja</p>
+
+    <div class="pilares-vista">
+      <div class="pilar-card">
+        <svg class="ilustracion-pilar" viewBox="0 0 60 60" fill="none">
+          <path d="M10 50 L30 15 L50 50 Z" stroke="currentColor" stroke-width="2.5" fill="none"/>
+          <rect x="22" y="38" width="16" height="12" stroke="currentColor" stroke-width="2" fill="none"/>
+          <circle cx="30" cy="44" r="1.5" fill="currentColor"/>
+        </svg>
+        <h4>Canal B2C — Universitario</h4>
+        <p>Marca fresca orientada a la demanda masiva de UTP, Autónoma, Científica del Sur y UNTELS. Enfoque en accesibilidad y rotación diaria.</p>
+      </div>
+      <div class="pilar-card">
+        <svg class="ilustracion-pilar" viewBox="0 0 60 60" fill="none">
+          <circle cx="30" cy="30" r="18" stroke="currentColor" stroke-width="2.5" fill="none"/>
+          <path d="M22 30 Q30 22, 38 30 Q30 38, 22 30" stroke="currentColor" stroke-width="2" fill="none"/>
+          <circle cx="30" cy="30" r="3" fill="currentColor"/>
+        </svg>
+        <h4>Canal B2B — Eventos</h4>
+        <p>Marca corporativa/premium destinada a bodas y eventos en locales de Villa El Salvador. Precios ajustados por volumen de pedido.</p>
+      </div>
+      <div class="pilar-card">
+        <svg class="ilustracion-pilar" viewBox="0 0 60 60" fill="none">
+          <circle cx="30" cy="30" r="20" stroke="currentColor" stroke-width="2.5" fill="none"/>
+          <text x="30" y="38" text-anchor="middle" font-family="DM Serif Display" font-size="22" fill="currentColor">%</text>
+        </svg>
+        <h4>Costeo Dinámico</h4>
+        <p>Se descarta el modelo de precios fijos. La política financiera opera sobre márgenes porcentuales, ajustando precios automáticamente ante variaciones de insumos.</p>
+      </div>
+    </div>
+
+    <div class="nota-tecnica">
+      <span class="etiqueta-nota">Objetivo del módulo</span>
+      <p>Construir una base comercial diversificada que <strong>asegure flujo de caja constante</strong> y proteja la rentabilidad frente a la depreciación de la moneda y la variación de costos en tiempo real.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ====== ROL DE MAMÁ ====== -->
+<section class="vista-modulo vista-mama" id="vista-mama">
+  <div class="vista-cabecera">
+    <button class="btn-volver" onclick="cerrar()"><svg viewBox="0 0 18 18" fill="none"><path d="M11 4 L5 9 L11 14 M5 9 L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver</button>
+    <span class="breadcrumb">Dirección Operativa</span>
+  </div>
+  <div class="vista-contenido">
+    <div class="vista-hero">
+      <svg class="ilustracion-grande" viewBox="0 0 120 120" fill="none">
+        <ellipse cx="60" cy="75" rx="38" ry="9" fill="var(--terracota)" opacity=".3"/>
+        <path d="M22 45 L26 84 Q26 90, 32 90 L88 90 Q94 90, 94 84 L98 45 Z" fill="var(--terracota)"/>
+        <ellipse cx="60" cy="45" rx="36" ry="7" fill="var(--terracota-osc)"/>
+        <path d="M45 35 Q43 27, 47 22 Q51 27, 45 35" stroke="var(--terracota)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M60 30 Q58 22, 62 16 Q66 22, 60 30" stroke="var(--terracota)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M75 35 Q73 27, 77 22 Q81 27, 75 35" stroke="var(--terracota)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="seccion-tag">Dirección Operativa</span>
+      <h1>María Elena — <em>Supervisión</em></h1>
+      <p class="descripcion">Rol directivo sobre la operación. Responsable de la viabilidad del menú, del cumplimiento del cronograma de producción y de la disponibilidad de insumos.</p>
+    </div>
+
+    <div class="directriz">
+      <div class="numero-grande">1</div>
+      <div class="cuerpo">
+        <h4>Filtrado estricto del catálogo</h4>
+        <p>En la conformación del MVP, la dirección operativa define qué productos ingresan al portafolio. <strong>Criterio de admisión</strong>: bocaditos individuales que sean rápidos de producir, fáciles de empaquetar en volumen y elaborados con insumos de precio estable. Productos que comprometan estos tres ejes son descartados.</p>
+      </div>
+    </div>
+
+    <div class="directriz">
+      <div class="numero-grande">2</div>
+      <div class="cuerpo">
+        <h4>Supervisión basada en el sistema</h4>
+        <p>El rol no contempla la transferencia verbal de recetas. La función directiva consiste en <strong>garantizar la disponibilidad de insumos</strong> en la estación de trabajo de Bastian y asegurar que se respeten los tiempos definidos por el sistema productivo. La estandarización reemplaza a la indicación empírica.</p>
+      </div>
+    </div>
+
+    <div class="directriz">
+      <div class="numero-grande">3</div>
+      <div class="cuerpo">
+        <h4>Gestión por excepción</h4>
+        <p>La atención al cliente se canaliza íntegramente por el sistema automatizado. Los pedidos llegan validados a la cola de producción. La dirección operativa <strong>interviene únicamente sobre excepciones</strong>, no sobre la operación de rutina.</p>
+      </div>
+    </div>
+
+    <div class="nota-tecnica">
+      <span class="etiqueta-nota">Principio rector</span>
+      <p>La dirección operativa <strong>gobierna sobre el sistema</strong>, no sobre la ejecución diaria. La autoridad se ejerce a través de criterios de admisión, validación de insumos y supervisión de cumplimiento.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ====== MÓDULO II ====== -->
+<section class="vista-modulo" id="vista-bastian">
+  <div class="vista-cabecera">
+    <button class="btn-volver" onclick="cerrar()"><svg viewBox="0 0 18 18" fill="none"><path d="M11 4 L5 9 L11 14 M5 9 L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver</button>
+    <span class="breadcrumb">Módulo II</span>
+  </div>
+  <div class="vista-contenido">
+    <div class="vista-hero">
+      <svg class="ilustracion-grande" viewBox="0 0 120 120" fill="none">
+        <path d="M33 75 L33 57 Q22 57, 22 45 Q22 33, 37 33 Q39 21, 52 21 Q60 12, 68 21 Q81 21, 83 33 Q98 33, 98 45 Q98 57, 87 57 L87 75 Z" fill="var(--terracota)" opacity=".85"/>
+        <rect x="33" y="75" width="54" height="22" fill="var(--terracota)"/>
+        <line x1="45" y1="83" x2="45" y2="93" stroke="var(--crema)" stroke-width="2"/>
+        <line x1="60" y1="83" x2="60" y2="93" stroke="var(--crema)" stroke-width="2"/>
+        <line x1="75" y1="83" x2="75" y2="93" stroke="var(--crema)" stroke-width="2"/>
+      </svg>
+      <span class="seccion-tag">Módulo II</span>
+      <h1>Operaciones <em>y Producción</em></h1>
+      <p class="descripcion">El entorno productivo se estructura bajo procedimientos operativos estándar (SOPs), eliminando la variabilidad asociada a la práctica empírica.</p>
+    </div>
+
+    <div class="directriz">
+      <div class="numero-grande">1</div>
+      <div class="cuerpo">
+        <h4>Recetario milimétrico</h4>
+        <p>Se elimina toda medida empírica del proceso productivo. Cada preparación, tanto en repostería como en bocaditos salados, opera con <strong>gramajes exactos verificados con balanza</strong>. Esta estandarización garantiza el control de mermas, la consistencia del producto entregado y la trazabilidad de costos.</p>
+      </div>
+    </div>
+
+    <div class="directriz">
+      <div class="numero-grande">2</div>
+      <div class="cuerpo">
+        <h4>Tablero visual móvil</h4>
+        <p>La ejecución diaria se gobierna mediante una interfaz móvil estructurada (modelo Kanban con checklists iterativos) que dicta la <strong>Cola de Producción Diaria paso a paso</strong>. Sustituye toda indicación verbal y opera como única fuente de instrucción operativa para Bastian.</p>
+      </div>
+    </div>
+
+    <div class="directriz">
+      <div class="numero-grande">3</div>
+      <div class="cuerpo">
+        <h4>Infraestructura semi-exclusiva</h4>
+        <p>Se habilita un espacio semi-exclusivo dentro de la cocina, equipado con almacenamiento en frío propio e inversión estratégica temprana en equipamiento (batidora industrial, horno). La <strong>estación productiva tiene autonomía operativa</strong> dentro del cronograma definido por el sistema.</p>
+      </div>
+    </div>
+
+    <div class="nota-tecnica">
+      <span class="etiqueta-nota">Objetivo del módulo</span>
+      <p>Mitigar bloqueos operativos y potenciar la curva de aprendizaje del operador productivo mediante <strong>directrices de precisión</strong> y un entorno controlado.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ====== MÓDULO III ====== -->
+<section class="vista-modulo" id="vista-sistema">
+  <div class="vista-cabecera">
+    <button class="btn-volver" onclick="cerrar()"><svg viewBox="0 0 18 18" fill="none"><path d="M11 4 L5 9 L11 14 M5 9 L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver</button>
+    <span class="breadcrumb">Módulo III</span>
+  </div>
+  <div class="vista-contenido">
+    <div class="vista-hero">
+      <svg class="ilustracion-grande" viewBox="0 0 120 120" fill="none">
+        <circle cx="45" cy="50" r="22" fill="none" stroke="var(--terracota)" stroke-width="3"/>
+        <circle cx="45" cy="50" r="8" fill="var(--terracota)"/>
+        <path d="M45 22 L45 16 M45 84 L45 78 M17 50 L23 50 M67 50 L73 50 M26 31 L30 35 M60 31 L56 35 M26 69 L30 65 M60 69 L56 65" stroke="var(--terracota)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="82" cy="80" r="15" fill="none" stroke="var(--oliva)" stroke-width="3"/>
+        <circle cx="82" cy="80" r="5" fill="var(--oliva)"/>
+        <path d="M82 62 L82 59 M82 101 L82 98 M64 80 L67 80 M97 80 L100 80" stroke="var(--oliva)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="seccion-tag">Módulo III</span>
+      <h1>Ecosistema <em>Tecnológico</em></h1>
+      <p class="descripcion">Infraestructura digital orientada a captar, procesar y despachar pedidos con la mínima intervención manual, sostenida sobre herramientas ágiles e inteligencia artificial.</p>
+    </div>
+
+    <div class="directriz">
+      <div class="numero-grande">1</div>
+      <div class="cuerpo">
+        <h4>Captación y Landing Page</h4>
+        <p>Tráfico generado vía Meta Ads dirigido a una web optimizada. El frontend se estructura con código limpio y responsivo (HTML y Tailwind CSS) para asegurar <strong>tiempos de carga mínimos y alta conversión</strong>.</p>
+      </div>
+    </div>
+
+    <div class="directriz">
+      <div class="numero-grande">2</div>
+      <div class="cuerpo">
+        <h4>Atención y cierre AI</h4>
+        <p>Flujos conversacionales integrados a WhatsApp Business soportados exclusivamente por la tecnología de Claude. El sistema procesa consultas complejas y <strong>automatiza el cierre de ventas</strong> manteniendo un tono natural y corporativo.</p>
+      </div>
+    </div>
+
+    <div class="directriz">
+      <div class="numero-grande">3</div>
+      <div class="cuerpo">
+        <h4>Backend financiero</h4>
+        <p>Control integral de inventarios, reportes de rendimiento y lógica jerárquica de validación de pedidos, soportado sobre <strong>hojas de cálculo avanzadas</strong> (Google Sheets) que operan como base de datos central. Las fórmulas de costeo se actualizan en tiempo real, ajustando precios web ante variaciones de insumos.</p>
+      </div>
+    </div>
+
+    <div class="nota-tecnica">
+      <span class="etiqueta-nota">Objetivo del módulo</span>
+      <p>Reducir al mínimo la <strong>intervención manual en la operación de captación, atención y validación</strong> de pedidos, liberando capacidad directiva y protegiendo el margen ante variaciones de mercado.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ====== MÓDULO IV ====== -->
+<section class="vista-modulo" id="vista-dia">
+  <div class="vista-cabecera">
+    <button class="btn-volver" onclick="cerrar()"><svg viewBox="0 0 18 18" fill="none"><path d="M11 4 L5 9 L11 14 M5 9 L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver</button>
+    <span class="breadcrumb">Módulo IV</span>
+  </div>
+  <div class="vista-contenido">
+    <div class="vista-hero">
+      <svg class="ilustracion-grande" viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="40" fill="none" stroke="var(--terracota)" stroke-width="3"/>
+        <circle cx="60" cy="60" r="5" fill="var(--terracota)"/>
+        <line x1="60" y1="60" x2="60" y2="34" stroke="var(--terracota)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="60" y1="60" x2="80" y2="60" stroke="var(--terracota)" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="60" cy="24" r="3" fill="var(--terracota)"/>
+        <circle cx="96" cy="60" r="3" fill="var(--terracota)"/>
+        <circle cx="60" cy="96" r="3" fill="var(--terracota)"/>
+        <circle cx="24" cy="60" r="3" fill="var(--terracota)"/>
+      </svg>
+      <span class="seccion-tag">Módulo IV</span>
+      <h1>Ciclo Operativo <em>Diario</em></h1>
+      <p class="descripcion">Flujo de jornada estándar bajo el sistema. La distribución es gestionada por flotilla controlada con horarios de corte fijos sincronizados con los flujos universitarios y eventos.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="momento">
+        <div class="hora">Jornada<br>Matutina</div>
+        <div class="marca"></div>
+        <div class="descripcion-momento">
+          <h4>Apertura productiva</h4>
+          <p>Bastian abre la Cola de Producción Diaria en el tablero móvil. Los pedidos del día se encuentran validados desde la jornada previa. La dirección operativa verifica la disponibilidad de insumos en la estación.</p>
+        </div>
+      </div>
+      <div class="momento">
+        <div class="hora">Mediodía</div>
+        <div class="marca"></div>
+        <div class="descripcion-momento">
+          <h4>Primer despacho — Ruta universitaria</h4>
+          <p>Fernando recoge el primer lote consolidado. La ruta se ejecuta según horario predefinido, sincronizada con los recesos de UTP, Autónoma, Científica del Sur y UNTELS. No se autorizan despachos sueltos fuera del cronograma.</p>
+        </div>
+      </div>
+      <div class="momento">
+        <div class="hora">Jornada<br>Vespertina</div>
+        <div class="marca"></div>
+        <div class="descripcion-momento">
+          <h4>Captación y validación de pedidos</h4>
+          <p>El sistema de atención AI procesa consultas entrantes y cierra ventas. Los pedidos validados se acumulan en la cola para producción del día siguiente. No requiere intervención de la dirección operativa.</p>
+        </div>
+      </div>
+      <div class="momento">
+        <div class="hora">Cierre<br>Diario</div>
+        <div class="marca"></div>
+        <div class="descripcion-momento">
+          <h4>Reporte y planificación</h4>
+          <p>El backend financiero genera el reporte de cierre: ventas consolidadas, reposición de insumos requerida y cola de producción para la jornada siguiente. La revisión directiva no excede los 10 minutos.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nota-tecnica">
+      <span class="etiqueta-nota">Principio operativo</span>
+      <p>El ciclo diario opera <strong>por sistema, no por interrupciones</strong>. Cada actor ejecuta su función dentro de una secuencia predefinida; la dirección interviene únicamente sobre excepciones.</p>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  function abrir(id){
+    document.body.style.overflow='hidden';
+    const v=document.getElementById('vista-'+id);
+    if(v){v.classList.add('activa');v.scrollTop=0}
+  }
+  function cerrar(){
+    document.body.style.overflow='';
+    document.querySelectorAll('.vista-modulo.activa').forEach(v=>v.classList.remove('activa'));
+  }
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+</script>
+
+</body>
+</html>
